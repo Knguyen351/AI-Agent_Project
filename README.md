@@ -227,7 +227,7 @@ Save them in docs/main-screen.png and docs/job-results.png, then embed them here
 
 **GitHub Repository:** Exact URL to be supplied.  
 **Deployed Application:** Exact Streamlit Cloud URL to be supplied.  
-**Local Streamlit Application:** [http://localhost:8501](http://localhost:8501) (requires the app running locally).  
+**Streamlit Application:**[http://localhost:8501](https://ai-agentproject-p3netxbnvpdhevfgj3xson.streamlit.app/).  
 **Demonstration Video:** Not provided.
 
 ## 12. Future Improvements
