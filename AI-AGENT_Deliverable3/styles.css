@@ -1,0 +1,161 @@
+/* App-wide tokens also cover dropdown menus rendered outside the main app. */
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+    background: var(--cl-background) !important;
+    color: var(--cl-text) !important;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+[data-testid="stHeader"] {background: var(--cl-background) !important;}
+[data-testid="stMainBlockContainer"] {max-width: 1180px; padding-top: 4.8rem; padding-bottom: 3rem;}
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label,
+.stApp [data-testid="stText"], .stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stWidgetLabel"] {color: var(--cl-text);}
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] p {
+    color: var(--cl-muted) !important; font-size: .82rem; opacity:1;
+}
+.stApp [data-testid="stWidgetLabel"] p {font-size: .85rem; font-weight: 550;}
+.stApp h2 {font-size: 1.4rem; letter-spacing: -.035em; padding-top: .4rem;}
+.stApp h3 {font-size: 1.06rem; letter-spacing: -.02em;}
+.stApp a {color: var(--cl-accent);}
+.brand {display:flex; align-items:center; gap:12px; padding:4px 0 20px;}
+.brand-mark {display:grid; place-items:center; width:43px; height:43px; background:#4f46e5;
+    color:white; font-size:26px; font-weight:750; border-radius:13px;}
+.brand-name {font-size:20px; letter-spacing:-.035em; font-weight:750; color:var(--cl-text);}
+.brand-name span {font-weight:450; margin-left:5px; color:var(--cl-muted);}
+.brand-subtitle {font-size:12px; margin-top:1px; color:var(--cl-muted);}
+.page-intro {margin:28px 0 24px;}
+.page-intro h1 {font-size:clamp(1.8rem,3.7vw,2.7rem); letter-spacing:-.055em; font-weight:720;
+    line-height:1.15; margin:0 0 12px; padding:0;}
+.page-intro p {font-size:1rem; color:var(--cl-muted) !important; margin:0; max-width:750px; line-height:1.6;}
+.stApp [data-testid="stForm"] {border:0; padding:0;}
+.stApp [data-testid="stVerticalBlockBorderWrapper"] {border-color:var(--cl-border) !important; border-radius:18px;}
+.stApp .st-key-search_panel, .stApp [class*="st-key-job_card_"], .stApp .st-key-tracker_panel,
+.stApp .st-key-email_panel, .stApp .st-key-overview_panel {
+    background:var(--cl-surface); border:1px solid var(--cl-border); border-radius:18px;
+    box-shadow:var(--cl-shadow); padding:22px;
+}
+/* Reset whole control trees, including the dark arrow and tag wrappers from a native dark theme. */
+.stApp [data-testid="stSelectbox"] [role="group"],
+.stApp [data-testid="stMultiSelect"] [role="group"],
+.stApp [data-testid="stMultiSelectTagsContainer"],
+.stApp [data-testid="stTextInputRootElement"],
+.stApp [data-testid="stTextAreaRootElement"],
+.stApp [data-testid="stNumberInputContainer"] {
+    background:var(--cl-field) !important; color:var(--cl-text) !important;
+    border-color:var(--cl-border) !important; border-radius:10px;
+}
+.stApp [data-testid="stSelectbox"] button, .stApp [data-testid="stMultiSelect"] button {
+    background:var(--cl-field) !important; color:var(--cl-muted) !important;
+    border-color:transparent !important;
+}
+.stApp [data-testid="stSelectbox"] [role="group"]:focus-within,
+.stApp [data-testid="stMultiSelect"] [role="group"]:focus-within,
+.stApp [data-testid="stTextInputRootElement"]:focus-within,
+.stApp [data-testid="stTextAreaRootElement"]:focus-within {
+    border-color:#8277ed !important; box-shadow:0 0 0 2px #8277ed22;
+}
+.stApp [data-baseweb="select"], .stApp [data-baseweb="select"] > div,
+.stApp [data-baseweb="select"] > div > div, .stApp [data-baseweb="select"] input,
+.stApp [data-baseweb="input"], .stApp [data-baseweb="input"] > div,
+.stApp [data-baseweb="base-input"], .stApp [data-baseweb="textarea"],
+.stApp input, .stApp textarea {
+    background-color:var(--cl-field) !important; color:var(--cl-text) !important;
+    -webkit-text-fill-color:var(--cl-text);
+}
+.stApp input::placeholder, .stApp textarea::placeholder {color:var(--cl-muted) !important; opacity:1;}
+.stApp [data-baseweb="select"] > div, .stApp [data-baseweb="input"],
+.stApp [data-baseweb="textarea"] {border-color:var(--cl-border) !important; border-radius:10px;}
+.stApp [data-baseweb="select"] > div:focus-within, .stApp [data-baseweb="input"]:focus-within,
+.stApp [data-baseweb="textarea"]:focus-within {border-color:#8277ed !important; box-shadow:0 0 0 2px #8277ed22;}
+.stApp [data-baseweb="tag"], .stApp [data-baseweb="tag"] span {
+    background:var(--cl-tint) !important; color:var(--cl-accent) !important;
+    border-radius:6px; font-size:.78rem;
+}
+.stApp [data-testid="stMultiSelect"] [data-tag] {
+    background:var(--cl-tint) !important; color:var(--cl-accent) !important;
+    border-radius:6px; font-size:.78rem;
+}
+.stApp [data-testid="stMultiSelect"] [data-tag] button {
+    background:transparent !important; color:var(--cl-accent) !important;
+}
+.stApp [data-baseweb="select"] svg, .stApp [data-baseweb="tag"] svg {fill:var(--cl-muted); color:var(--cl-muted);}
+[data-baseweb="popover"] > div, [data-baseweb="menu"], [role="listbox"],
+[data-testid="stSelectboxVirtualDropdown"], [data-testid="stMultiSelectVirtualDropdown"] {
+    background:var(--cl-surface) !important; color:var(--cl-text) !important;
+    border-color:var(--cl-border) !important;
+}
+[role="option"], [role="option"] > div, [data-baseweb="menu"] li {
+    background-color:var(--cl-surface) !important; color:var(--cl-text) !important;
+}
+[role="option"]:hover, [data-baseweb="menu"] li:hover {background:var(--cl-tint) !important;}
+[role="option"][data-focused], [role="option"][data-selected] {background:var(--cl-tint) !important;}
+.stApp button {color:var(--cl-text); border-color:var(--cl-border); border-radius:10px;}
+.stApp [data-testid="stBaseButton-secondary"], .stApp [data-testid="stBaseButton-secondaryFormSubmit"],
+.stApp [data-testid="stNumberInput"] button, .stApp [data-testid="stDownloadButton"] button {
+    background:var(--cl-surface) !important; color:var(--cl-text) !important; border-color:var(--cl-border) !important;
+}
+.stApp [data-testid="stBaseButton-primary"], .stApp [data-testid="stBaseButton-primaryFormSubmit"] {
+    background:#4f46e5 !important; border-color:#4f46e5 !important; color:white !important;
+    border-radius:10px; box-shadow:0 4px 12px #4f46e51c;
+}
+.stApp [data-testid="stBaseButton-primary"] p, .stApp [data-testid="stBaseButton-primaryFormSubmit"] p {
+    color:white !important;
+}
+.stApp [data-testid="stLinkButton"] a {border:1px solid var(--cl-border); border-radius:10px;
+    background:var(--cl-tint); color:var(--cl-accent);}
+.stApp [data-testid="stLinkButton"] a p {color:var(--cl-accent);}
+.stApp [data-testid="stExpander"] {background:transparent; border-color:var(--cl-border); border-radius:12px;}
+.stApp [data-testid="stExpander"] details, .stApp [data-testid="stExpander"] summary {
+    background:transparent !important; color:var(--cl-text) !important;
+}
+.stApp [data-testid="stExpander"] details {border-color:var(--cl-border) !important;}
+.stApp [data-testid="stFileUploaderDropzone"] {background:var(--cl-field); border:1px dashed var(--cl-border);}
+.stApp [data-testid="stFileUploaderDropzone"] * {color:var(--cl-muted);}
+.stApp [data-testid="stFileUploaderDropzone"] {background:var(--cl-field); border:1px dashed var(--cl-border);}
+.stApp [data-testid="stFileUploaderDropzoneInstructions"] {color:var(--cl-muted);}
+.stApp [data-testid="stAlertContainer"] {
+    background:var(--cl-tint) !important; border:1px solid var(--cl-border);
+    border-left:3px solid var(--cl-accent); border-radius:10px;
+}
+.stApp [data-testid="stAlertContainer"] [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stAlertContainer"] p {color:var(--cl-text) !important;}
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) [data-testid="stAlertContainer"] {border-left-color:#d89d35;}
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentError"]) [data-testid="stAlertContainer"] {border-left-color:#e36a74;}
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stAlertContainer"] {border-left-color:#24a882;}
+.stApp [data-testid="stButtonGroup"] [role="radiogroup"] {
+    display:flex; flex-wrap:wrap; gap:4px; padding:4px;
+    border:1px solid var(--cl-border); border-radius:12px; background:var(--cl-surface);
+}
+.stApp button[data-variant="segmented_control"] {
+    flex:1; min-width:125px; padding:10px 16px; border:0 !important;
+    border-radius:8px; background:transparent !important; color:var(--cl-muted) !important;
+}
+.stApp button[data-variant="segmented_control"] p {color:var(--cl-muted) !important;}
+.stApp button[data-variant="segmented_control"][aria-checked="true"] {
+    background:var(--cl-tint) !important; color:var(--cl-accent) !important;
+}
+.stApp button[data-variant="segmented_control"][aria-checked="true"] p {color:var(--cl-accent) !important;}
+.stApp [data-testid="stSegmentedControl"] button {background:transparent; border:0; color:var(--cl-muted); padding:10px 17px;}
+.stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"] {background:var(--cl-tint); color:var(--cl-accent);}
+.stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"] p {color:var(--cl-accent);}
+.stApp [data-testid="stSegmentedControl"] {border-bottom:1px solid var(--cl-border); padding-bottom:12px;}
+.job-company {font-size:.83rem; color:var(--cl-muted); font-weight:550; margin-bottom:8px;}
+.job-title {font-size:1.15rem; line-height:1.4; font-weight:650; color:var(--cl-text); margin:0 0 8px; overflow-wrap:anywhere;}
+.job-place {color:var(--cl-muted); font-size:.87rem; margin-bottom:12px;}
+.job-tags {display:flex; gap:7px; flex-wrap:wrap; margin-bottom:16px;}
+.job-tag {background:var(--cl-field); border:1px solid var(--cl-border); color:var(--cl-muted);
+    border-radius:6px; padding:3px 9px; font-size:11px;}
+.job-tag.level {color:var(--cl-accent); background:var(--cl-tint); border-color:transparent;}
+.job-pay {font-size:1rem; font-weight:600; color:var(--cl-text); margin-bottom:8px;}
+.job-match {font-size:.8rem; color:var(--cl-accent); margin:6px 0 14px;}
+.job-empty {background:var(--cl-surface); border:1px dashed var(--cl-border); border-radius:18px;
+    padding:36px; text-align:center; margin-top:20px; color:var(--cl-muted);}
+.job-empty h3 {color:var(--cl-text); margin:0 0 9px;}
+.result-meta {font-size:.85rem; color:var(--cl-muted); margin:0 0 12px;}
+.stApp [data-testid="stCheckbox"] label p {font-size:.82rem;}
+.stApp [data-testid="stCheckbox"] input {accent-color:#4f46e5;}
+@media(max-width:640px) {
+    [data-testid="stMainBlockContainer"] {padding:4.5rem 1rem 2rem;}
+    .page-intro {margin:16px 0 20px;}
+    .brand-name {font-size:17px;} .brand-subtitle {font-size:11px;}
+    .stApp .st-key-search_panel, .stApp [class*="st-key-job_card_"] {padding:16px;}
+}

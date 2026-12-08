@@ -1,0 +1,32 @@
+digraph pipeline {
+  graph [rankdir=TB, bgcolor="#f8fafc", pad="0.4", nodesep="0.34", ranksep="0.48", fontname="DejaVu Sans", label="Career Launch Agent · current search pipeline", labelloc=t, fontsize=22, fontcolor="#172b46"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#ccd7e6", fontcolor="#172b46", fontname="DejaVu Sans", fontsize=13, margin="0.2,0.14"];
+  edge [color="#8290aa", arrowsize=0.7, fontname="DejaVu Sans", fontsize=10, fontcolor="#536780"];
+  config [label="sources.json\nConfigured employer boards"];
+  api [label="Live employer feeds\nConfigured Greenhouse\nSmartRecruiters · Amazon", fillcolor="#eef0ff", color="#a5a0ec"];
+  demo [label="sample_jobs.json\nExplicitly selected demo data", fillcolor="#fff7e6", color="#e4c986"];
+  normalize [label="job_sources.py\nFetch JSON · normalize fields\nHTML descriptions → text"];
+  cache [label="career.search + app.public_jobs\nAggregate results · report failures\nLive results cached up to 15 minutes"];
+  filters [label="app.filter_jobs + enhancements.extra_filter\nUS location · role · career level\nEmployer · age · pay · employment\nValidate HTTPS links · remove duplicate URLs", fillcolor="#eef0ff", color="#a5a0ec"];
+  user [label="Search preferences\nEntered in the Streamlit form"];
+  resume [label="Optional PDF / DOCX / TXT\nExtract résumé text\nCurrent session only"];
+  match [label="Optional résumé ranking\nCount shared skill keywords\nShow shared and unverified skills"];
+  results [label="Job cards\nSort · paginate · view details", fillcolor="#eef0ff", color="#a5a0ec"];
+  apply [label="Employer application page\nUser reviews and applies\nLive results only"];
+  track [label="Saved jobs\nSession tracker → JSON backup"];
+  saved [label="Saved search bookmark\nSQLite filters + seen URLs"];
+  alerts [label="Verified email preview / schedule\nUp to 3 new URLs · optional skill evidence"];
+  saved -> user [label="restore"];
+  user -> saved [label="save"];
+  results -> alerts;
+  config -> api;
+  api -> normalize -> cache -> filters;
+  demo -> filters [label="demo mode only"];
+  user -> filters;
+  filters -> match -> results;
+  resume -> match;
+  results -> apply;
+  results -> track;
+  {rank=same; config; demo;}
+  {rank=same; apply; track;}
+}
