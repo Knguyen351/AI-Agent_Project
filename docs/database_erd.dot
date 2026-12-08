@@ -1,0 +1,22 @@
+digraph ERD {
+ graph [rankdir=TB,bgcolor="#f8fafc",pad=.3,nodesep=.35,ranksep=.6,fontname="DejaVu Sans",label="Career Launch Agent: SQLite database ER diagram",labelloc=t,fontsize=22];
+ node [shape=record,style=filled,fillcolor=white,color="#26777e",fontname="DejaVu Sans",fontsize=12];
+ edge [color="#506379",fontname="DejaVu Sans",fontsize=10,dir=none,taillabel="1",headlabel="0..*"];
+ students [label="{students|PK id\lemail (unique)\lpassword (hash)\lprofile, email_opt_in\l}",fillcolor="#d9eeee"];
+ applications [label="{applications|PK/FK student_id\lPK url\ltitle, company, status\lnotes, applied_on\lfollow_up, updated\l}"];
+ activity [label="{activity|PK/FK student_id\lPK day\ltask, done\l}"];
+ digests [label="{digests|PK/FK student_id\lPK day, PK kind\lstatus, jobs\l}"];
+ feedback [label="{feedback|PK/FK student_id\lPK day\lrating\l}"];
+ students -> {applications activity digests feedback};
+ subgraph cluster_independent { label="Independent tables (no declared foreign keys)"; color="#aab9c7"; style=rounded;
+ saved_searches [label="{saved_searches|PK token\lname, settings, seen\l}"];
+ invites [label="{invites|PK email\ldigest (unique), expires\l}"];
+ login_limits [label="{login_limits|PK email\lfailures, until\l}"];
+ }
+ subgraph cluster_email {label="Email alert tables (subscriptions.py)"; color="#aab9c7"; style=rounded;
+ subscriptions [label="{subscriptions|PK email\loptions, active\l}",fillcolor="#d9eeee"];
+ subscription_deliveries [label="{subscription_deliveries|PK email, PK day\lstatus, urls\l}"];
+ alert_runs [label="{alert_runs|PK email, PK run_id\lstatus, urls\l}"];
+ subscriptions -> {subscription_deliveries alert_runs} [style=dashed,taillabel="",headlabel="",label="email (logical link)"];
+ }
+}
